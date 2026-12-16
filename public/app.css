@@ -192,3 +192,49 @@ html[data-theme="dark"] .pagination-controls,html[data-theme="dark"] .notes-pane
 .sidebar-icon-preview-item{display:grid;justify-items:center;gap:6px;min-width:82px;font-size:10px;color:#53627a;text-align:center}
 .sidebar-icon-preview-item i,.icon-choice-preview{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;font-style:normal}
 .icon-settings-table td{vertical-align:middle}.icon-choice{display:flex;align-items:center;gap:8px;min-width:185px}.icon-choice-preview{flex:0 0 38px}.icon-select{min-width:135px;text-transform:capitalize}
+
+
+/* v1.05.4 — high-contrast sidebar branding and navigation */
+.side {
+  background: var(--mf-secondary, #101b32);
+  color: #f8fafc;
+}
+.side .brand-copy {
+  color: #ffffff !important;
+  text-shadow: none;
+  opacity: 1;
+}
+.side .brand-copy small {
+  color: #cbd5e1 !important;
+  opacity: 1;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+.side .nav button {
+  color: #e2e8f0;
+}
+.side .nav button .nav-label {
+  color: inherit;
+}
+.side .nav button .nav-icon {
+  color: #bfdbfe;
+}
+.side .nav button.active {
+  background: var(--mf-primary, #2563eb) !important;
+  color: #ffffff !important;
+}
+.side .nav button.active .nav-label,
+.side .nav button.active .nav-icon {
+  color: #ffffff !important;
+}
+.side .nav button:hover:not(.active) {
+  background: #263958 !important;
+  color: #ffffff !important;
+}
+.side .collapse-btn {
+  color: #334155;
+  background: #f8fafc;
+}
+.side .user {
+  color: #cbd5e1;
+}

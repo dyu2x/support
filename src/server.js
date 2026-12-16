@@ -134,7 +134,7 @@ app.use('/widget.js', express.static(path.join(__dirname,'../public/widget.js'))
 await mkdir('/app/uploads', {recursive:true});
 app.use('/uploads', express.static('/app/uploads', {maxAge:'7d', immutable:true}));
 app.use('/assets', express.static(path.join(__dirname,'../public')));
-app.get('/api/version',(req,res)=>res.json({version:'1.05.3',name:'Mesina Farms Unified Support'}));
+app.get('/api/version',(req,res)=>res.json({version:'1.05.4',name:'Mesina Farms Unified Support'}));
 app.get('/api/public/branding',async(_req,res)=>{try{const b=(await pool.query('SELECT company_name,logo_path,primary_color,secondary_color,footer_text FROM branding_settings WHERE id=1')).rows[0];res.json({branding:b||{company_name:'Mesina Farms'}});}catch(e){res.status(500).json({error:'Branding unavailable'});}});
 app.get('/health', async (_req,res)=>{try{await pool.query('SELECT 1');res.json({ok:true,database:'connected',oidc:oidcReady});}catch(e){res.status(503).json({ok:false,error:'database unavailable'});}});
 app.get('/webhooks/whatsapp', async (req,res)=>{const mode=req.query['hub.mode'];const token=req.query['hub.verify_token'];const challenge=req.query['hub.challenge'];try{const q=await pool.query('SELECT verify_token_enc FROM whatsapp_accounts WHERE enabled=true');const valid=q.rows.some(r=>decrypt(r.verify_token_enc)===token);if(mode==='subscribe'&&valid)return res.status(200).send(challenge);}catch(e){console.error('Webhook verify:',e.message);}res.sendStatus(403);});
@@ -919,7 +919,7 @@ inactivitySweep.unref();
 // Keep the actual HTTP server returned by app.listen(); Express app itself is not
 // a Node HTTP server and must not receive the server's error event listener.
 const server = app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Mesina Farms Unified Support v1.05.3 listening on 0.0.0.0:${PORT}`);
+  console.log(`Mesina Farms Unified Support v1.05.4 listening on 0.0.0.0:${PORT}`);
 });
 server.on('error', (error) => {
   console.error('HTTP server failed to start:', error);

@@ -1,10 +1,17 @@
-## Version 1.05.3 — Deletion fixes and active team membership
+## Version 1.05.4 — High-contrast sidebar branding
+
+- Fixed low-contrast Mesina Farms brand text in the dark sidebar; company name now displays in white.
+- Improved subtitle contrast, inactive navigation labels, icons, active navigation and hover states.
+- Improved collapse control and sidebar user text contrast.
+- Preserved the existing sidebar layout, logo, branding settings and theme behavior.
+
+## Version 1.05.4 — Deletion fixes and active team membership
 
 - Fixed customer-directory contact removal: deleting a customer now safely detaches the profile from its conversations, preserving conversation and message history instead of failing on the database foreign key.
 - Hardened connected email account removal: mailbox history remains available, account references are detached, ingestion receipts are cleared, and the deletion audit entry is committed atomically.
 - Restricted the email-account Remove control to Admin and Super Admin accounts and added visible failure feedback.
 - Removed inactive agents from team member selectors and team member lists/counts. Existing inactive memberships are excluded from the Teams screen.
-- Updated the application, package, API and static asset versions to 1.05.3.
+- Updated the application, package, API and static asset versions to 1.05.4.
 
 ## Version 1.05.2 — Customizable sidebar icon library
 
@@ -27,7 +34,7 @@
 - Added persistent light/dark theme selection with dark-mode surface, text, form and message contrast overrides.
 - Fresh install schema includes the `canned_responses` table; server startup also creates it safely for existing databases.
 
-# Mesina Farms Unified Support v1.05.3
+# Mesina Farms Unified Support v1.05.4
 
 ## Updating an existing v1.05.x deployment
 
@@ -62,7 +69,7 @@ This package is the complete application deployment bundle. It initializes a new
 ### Install
 
 ```bash
-unzip mesina-unified-support-v1.05.3-fresh-install.zip
+unzip mesina-unified-support-v1.05.4-fresh-install.zip
 cd omnichannel-main
 chmod +x install.sh start.sh
 ./install.sh
