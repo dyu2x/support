@@ -29,7 +29,7 @@ POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
 DATABASE_URL=postgres://mesina_support:${POSTGRES_PASSWORD}@postgres:5432/mesina_support
 REDIS_URL=redis://redis:6379
 
-ZITADEL_ISSUER=https://auth.mesina.farm
+ZITADEL_ISSUER=https://verified.mesinafarms.com
 ZITADEL_CLIENT_ID=REPLACE_WITH_ZITADEL_WEB_CLIENT_ID
 ZITADEL_CLIENT_SECRET=REPLACE_WITH_ZITADEL_CLIENT_SECRET
 ZITADEL_CALLBACK_URL=https://support.mesina.farm/callback

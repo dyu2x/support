@@ -1,6 +1,6 @@
 {
   "name": "mesina-unified-support",
-  "version": "1.05.4",
+  "version": "1.06.0",
   "private": true,
   "type": "module",
   "scripts": {

@@ -1,4 +1,5 @@
 FROM node:22-alpine
+LABEL org.opencontainers.image.title="Mesina Farms Unified Support" org.opencontainers.image.version="1.06.0"
 WORKDIR /app
 COPY package*.json ./
 RUN npm install --omit=dev \
